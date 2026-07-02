@@ -1,0 +1,26 @@
+{
+  "name": "sentineldesk-services",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SentinelDesk serverless backend — Lambda handlers, Zod contracts, Pindrop-style scorer.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:lambdas": "node esbuild.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.658.0",
+    "@aws-sdk/lib-dynamodb": "^3.658.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "@types/node": "^20.14.0",
+    "aws-sdk-client-mock": "^4.0.2",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.5.0",
+    "vitest": "^4.1.9"
+  }
+}

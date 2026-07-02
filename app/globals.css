@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* SentinelDesk design tokens — premium security-ops dark theme        */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Elevation layers (deep blue-black → glass surfaces) */
+  --bg: #06090f;
+  --bg-elevated: #090d15;
+  --surface: #0d131d;
+  --surface-2: #121a27;
+  --surface-3: #17212f;
+  --border: #1d2a3b;
+  --border-strong: #2a3a50;
+
+  /* Text */
+  --fg: #e9eef6;
+  --muted: #93a1b6;
+  --subtle: #5f6d82;
+
+  /* Brand accent — confident teal-cyan */
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+
+  /* Risk bands */
+  --safe: #10b981;
+  --caution: #f5b544;
+  --danger: #fb6a4a;
+  --critical: #f43f5e;
+
+  --safe-soft: rgba(16, 185, 129, 0.12);
+  --caution-soft: rgba(245, 181, 68, 0.13);
+  --danger-soft: rgba(251, 106, 74, 0.13);
+  --critical-soft: rgba(244, 63, 94, 0.14);
+
+  /* Radii + shadow */
+  --radius: 0.875rem;
+  --radius-sm: 0.5rem;
+  --shadow-glow: 0 0 0 1px var(--border), 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+
+  --color-safe: var(--safe);
+  --color-caution: var(--caution);
+  --color-danger: var(--danger);
+  --color-critical: var(--critical);
+
+  --radius-xl: var(--radius);
+  --radius-lg: var(--radius-sm);
+
+  /* Bridge: map shadcn/ui token names (used by component-factory output) onto the SentinelDesk palette */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #04140f;
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--fg);
+  --color-destructive: var(--critical);
+  --color-destructive-foreground: #ffffff;
+  --color-accent-foreground: var(--fg);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--muted);
+  --color-input: var(--border-strong);
+  --color-ring: var(--accent);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Subtle radial ambience so the dark canvas feels intentional, not flat */
+  background-image:
+    radial-gradient(900px 600px at 82% -8%, rgba(45, 212, 191, 0.06), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(56, 100, 200, 0.05), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Focus ring — visible, on-brand, keyboard-first */
+:where(a, button, [role="button"], input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Custom scrollbars so panels feel native to the product */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-soft);
+  }
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

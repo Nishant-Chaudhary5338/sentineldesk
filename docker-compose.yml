@@ -1,0 +1,16 @@
+# LocalStack — emulates AWS locally so Phase 2 runs at $0, no account needed.
+# Start with:  docker compose up -d   (then `make deploy`)
+services:
+  localstack:
+    image: localstack/localstack:3
+    container_name: sentineldesk-localstack
+    ports:
+      - "4566:4566" # single edge port for all services
+    environment:
+      - SERVICES=dynamodb,lambda,apigateway,iam,sts,cloudwatch,logs,events,sns,sqs
+      - DEBUG=0
+      - LAMBDA_RUNTIME_EXECUTOR=docker
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "./.localstack:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
