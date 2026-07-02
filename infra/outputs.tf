@@ -10,3 +10,11 @@ output "calls_table" {
 output "fraud_events_table" {
   value = aws_dynamodb_table.fraud_events.name
 }
+
+output "fraud_alerts_topic" {
+  value = aws_sns_topic.fraud_alerts.arn
+}
+
+output "fraud_review_queue" {
+  value = aws_sqs_queue.fraud_review.url
+}

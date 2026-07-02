@@ -53,7 +53,10 @@ docs/           BUILD_PLAN.md (9 phases) · DOGFOOD_LOG.md
 ## Status
 
 - **Phase 1 ✅** — agent cockpit UI, state machine, 24 unit + 3 E2E, green build.
-- **Phase 2 ✅ (code)** — serverless backend + IaC; 13 backend tests green; deploy runs once Docker + Terraform are present.
-- Next: Phase 3 (event-driven fraud pipeline), Phase 4 (real-time WebSocket + observability).
+- **Phase 2 ✅ (code)** — serverless backend + IaC; deploy runs once Docker + Terraform are present.
+- **Phase 3 ✅ (code)** — event-driven fraud pipeline: EventBridge → SNS → SQS + DLQ → queue-writer Lambda. 14 backend tests green.
+- Next: Phase 4 (real-time WebSocket + CloudWatch observability).
+
+Endpoints: `POST /score`, `POST /calls` (score + persist + emit `CallScored`), `GET /calls`.
 
 See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for the full phase plan.

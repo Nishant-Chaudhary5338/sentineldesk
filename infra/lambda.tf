@@ -32,6 +32,16 @@ resource "aws_iam_role_policy" "lambda" {
           "${aws_dynamodb_table.fraud_events.arn}/index/*",
         ]
       },
+      {
+        Effect   = "Allow"
+        Action   = ["events:PutEvents"]
+        Resource = "*"
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"]
+        Resource = aws_sqs_queue.fraud_review.arn
+      },
     ]
   })
 }
@@ -59,6 +69,7 @@ resource "aws_lambda_function" "handler" {
       CALLS_TABLE        = aws_dynamodb_table.calls.name
       FRAUD_EVENTS_TABLE = aws_dynamodb_table.fraud_events.name
       AWS_ENDPOINT_URL   = local.runtime_endpoint
+      EVENT_BUS          = "default"
     }
   }
 }

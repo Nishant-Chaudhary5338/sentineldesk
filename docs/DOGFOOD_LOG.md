@@ -97,6 +97,9 @@ Ran the **published `mcp-react-toolkit`** (`component-factory` v2.0.0) end-to-en
 
 ---
 
+### Phase 3 (event-driven) — 2026-07-02 — toolkit N/A
+- EventBridge → SNS → SQS → queue-writer Lambda, all hand-authored (`services/` + `infra/messaging.tf`). No React-toolkit tool applies. Reinforces `aws-serverless-scaffolder` (SQS-triggered handler + event source mapping + DLQ boilerplate is very repetitive) and a new candidate: **`event-pipeline-scaffolder`** (EventBridge rule + SNS topic + SQS+DLQ + subscriptions + IAM in one shot).
+
 ### Phase 2 (backend) — 2026-07-02 — toolkit N/A (the gap itself is the finding)
 - No `mcp-react-toolkit` tool applies to Phase 2 (Lambda handlers, Zod contracts, DynamoDB, Terraform, esbuild bundling) — the toolkit is **React-only**. Everything was hand-authored: `services/` (3 handlers + scorer + 13 tests, green) + `infra/` Terraform.
 - 💡 This concretely justifies the top backlog items: **`aws-serverless-scaffolder`** (Lambda + Zod event + DynamoDB + IAM + test stub), **`zod-schema-generator`** (the `services/schemas.ts` ↔ `lib/domain/types.ts` ↔ `lib/api/client.ts` contract is hand-duplicated 3×), and **`terraform-scaffolder`**. Building these would let the toolkit cover a full-stack project, not just the UI.

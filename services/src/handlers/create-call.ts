@@ -4,12 +4,13 @@ import { PutCommand } from "@aws-sdk/lib-dynamodb";
 import { callSignalSchema, type CallRecord } from "../shared/schemas";
 import { scoreCall } from "../scoring/pindropScore";
 import { ddb, TABLES } from "../shared/ddb";
+import { publishCallScored } from "../shared/events";
 import { created, parseBody, serverError } from "../shared/response";
 
 /**
- * POST /calls — score a call, persist it, and (for high-risk calls) raise a
- * fraud event into the review-queue table. Phase 3 makes the event fan-out
- * fully event-driven via EventBridge → SNS/SQS; this is the synchronous seed.
+ * POST /calls — score a call, persist the record, and publish a CallScored
+ * event. The event-driven pipeline (EventBridge rule → SNS → SQS → queue-writer)
+ * owns fraud-queue persistence, so scoring stays decoupled from alerting.
  */
 export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
   const parsed = parseBody(event.body, callSignalSchema);
@@ -21,23 +22,7 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
 
   try {
     await ddb.send(new PutCommand({ TableName: TABLES.calls, Item: record }));
-
-    if (risk.band === "danger" || risk.band === "critical") {
-      await ddb.send(
-        new PutCommand({
-          TableName: TABLES.fraudEvents,
-          Item: {
-            id: `evt_${randomUUID()}`,
-            callId: record.id,
-            createdAt: record.createdAt,
-            status: "open",
-            signal,
-            risk,
-          },
-        }),
-      );
-    }
-
+    await publishCallScored(record);
     return created(record);
   } catch {
     return serverError("Failed to persist call");

@@ -2,7 +2,7 @@
 import { build } from "esbuild";
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const HANDLERS = ["pindrop-score", "create-call", "list-calls"];
+const HANDLERS = ["pindrop-score", "create-call", "list-calls", "queue-writer"];
 
 for (const name of HANDLERS) {
   mkdirSync(`dist/${name}`, { recursive: true });
